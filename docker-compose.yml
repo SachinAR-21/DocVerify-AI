@@ -24,6 +24,41 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
 
+  # AI service: OCR, LLM, RAG pipeline and prompt templates (Phase 3)
+  ai-service:
+    build: ./ai-service
+    environment:
+      # auto = Claude if ANTHROPIC_API_KEY is set, otherwise the offline rule-based mock
+      LLM_PROVIDER: ${LLM_PROVIDER:-auto}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-claude-haiku-5-5}
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.1:8b}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-fastembed}
+      EMBEDDING_CACHE_DIR: /app/models
+      QDRANT_URL: http://vectordb:6333
+      PROMPT_VERSIONS: ${PROMPT_VERSIONS:-}
+    volumes:
+      - models:/app/models
+    ports:
+      - "8001:8001"
+    depends_on:
+      vectordb:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 120s
+
+  # optional open-source LLM: docker compose --profile ollama up, then set LLM_PROVIDER=ollama
+  ollama:
+    image: ollama/ollama:0.5.4
+    profiles: ["ollama"]
+    volumes:
+      - ollama:/root/.ollama
+
   backend:
     build: ./backend
     environment:
@@ -36,6 +71,7 @@ services:
       REVIEWER_EMAIL: ${REVIEWER_EMAIL:-reviewer@example.com}
       REVIEWER_PASSWORD: ${REVIEWER_PASSWORD:-Review12345}
       CORS_ORIGINS: http://localhost:8080
+      AI_SERVICE_URL: http://ai-service:8001
     volumes:
       - uploads:/data/uploads
     ports:
@@ -44,6 +80,8 @@ services:
       db:
         condition: service_healthy
       vectordb:
+        condition: service_started
+      ai-service:
         condition: service_started
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
@@ -62,3 +100,5 @@ volumes:
   postgres_data:
   qdrant_data:
   uploads:
+  models:
+  ollama:

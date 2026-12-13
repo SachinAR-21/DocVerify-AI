@@ -1,0 +1,8 @@
+# Active version of every prompt. Old versions stay in the folders, so results can be compared
+# and every AI result stores which version produced it. Override for experiments with
+# the environment variable PROMPT_VERSIONS, e.g. PROMPT_VERSIONS="verify=v1".
+active:
+  classify: v1
+  extract: v1
+  verify: v2
+  report: v1
