@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { api, formatDate } from '../api'
 import { useAuth } from '../auth'
 
-const TABS = ['Overview', 'Users', 'Document types', 'Audit log']
+const TABS = ['Overview', 'Users', 'Document types', 'Knowledge base', 'Prompts', 'Audit log']
 
 export default function AdminPage() {
   const [tab, setTab] = useState('Overview')
@@ -19,6 +19,8 @@ export default function AdminPage() {
       {tab === 'Overview' && <Overview />}
       {tab === 'Users' && <Users />}
       {tab === 'Document types' && <DocumentTypes />}
+      {tab === 'Knowledge base' && <KnowledgeBase />}
+      {tab === 'Prompts' && <Prompts />}
       {tab === 'Audit log' && <AuditLog />}
     </>
   )
@@ -304,5 +306,178 @@ function AuditLog() {
         </tbody>
       </table>
     </>
+  )
+}
+
+function KnowledgeBase() {
+  const [status, setStatus] = useState(null)
+  const [documents, setDocuments] = useState([])
+  const [file, setFile] = useState(null)
+  const [fileKey, setFileKey] = useState(0)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  const load = useCallback(() => {
+    setError('')
+    api('/api/admin/ai/status')
+      .then(setStatus)
+      .catch((err) => setError(err.message))
+    api('/api/admin/knowledge-base')
+      .then(setDocuments)
+      .catch(() => {})
+  }, [])
+  useEffect(load, [load])
+
+  async function upload(e) {
+    e.preventDefault()
+    if (!file) return
+    const form = new FormData()
+    form.append('file', file)
+    setBusy(true)
+    setError('')
+    try {
+      const result = await api('/api/admin/knowledge-base', { method: 'POST', form })
+      setMessage(`${result.source} was added (${result.chunks} chunks).`)
+      setFile(null)
+      setFileKey((k) => k + 1)
+      load()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function reindex() {
+    setBusy(true)
+    setError('')
+    try {
+      const result = await api('/api/admin/knowledge-base/reindex', { method: 'POST' })
+      setMessage(`Knowledge base rebuilt from ${Object.keys(result).length} files.`)
+      load()
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      {error && <p className="error">{error}</p>}
+      {message && <p className="success">{message}</p>}
+      {status && (
+        <section className="card">
+          <h2>AI service</h2>
+          <dl>
+            <dt>Status</dt>
+            <dd>{status.status}</dd>
+            <dt>Model</dt>
+            <dd>
+              {status.llm.provider} / {status.llm.model}
+            </dd>
+            <dt>Embeddings</dt>
+            <dd>{status.embedding_model}</dd>
+            <dt>Chunks</dt>
+            <dd>{status.knowledge_base_chunks}</dd>
+          </dl>
+          {status.llm.provider === 'mock' && (
+            <p className="warning small">
+              No API key is configured, so the offline rule-based model is used. Set ANTHROPIC_API_KEY in .env to use
+              Claude.
+            </p>
+          )}
+        </section>
+      )}
+
+      <form className="card inline-form" onSubmit={upload}>
+        <strong>Add a rules document</strong>
+        <input key={fileKey} type="file" accept=".md,.txt,.pdf" onChange={(e) => setFile(e.target.files[0])} />
+        <button type="submit" disabled={!file || busy}>
+          Upload
+        </button>
+        <button type="button" className="secondary" onClick={reindex} disabled={busy}>
+          Rebuild index
+        </button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Document</th>
+            <th>Chunks in the vector database</th>
+          </tr>
+        </thead>
+        <tbody>
+          {documents.map((d) => (
+            <tr key={d.source}>
+              <td>{d.source}</td>
+              <td>{d.chunks}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )
+}
+
+function Prompts() {
+  const [prompts, setPrompts] = useState(null)
+  const [selected, setSelected] = useState(null)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    api('/api/admin/prompts')
+      .then(setPrompts)
+      .catch((err) => setError(err.message))
+  }, [])
+
+  async function show(name, version) {
+    setError('')
+    try {
+      setSelected(await api(`/api/admin/prompts/${name}/${version}`))
+    } catch (err) {
+      setError(err.message)
+    }
+  }
+
+  if (error) return <p className="error">{error}</p>
+  if (!prompts) return <p>Loading...</p>
+
+  return (
+    <div className="grid">
+      <section className="card">
+        <h2>Prompt templates</h2>
+        <p className="muted small">Stored as versioned files in ai-service/prompts. Click a version to read it.</p>
+        {Object.entries(prompts).map(([name, info]) => (
+          <div key={name} className="prompt-group">
+            <strong>{name}</strong>
+            <ul>
+              {info.versions.map((v) => (
+                <li key={v.version}>
+                  <button className="link" onClick={() => show(name, v.version)}>
+                    {v.version}
+                  </button>{' '}
+                  {v.version === info.active && <span className="badge badge-accepted">active</span>}{' '}
+                  <span className="muted small">{v.description}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+      {selected && (
+        <section className="card">
+          <h2>
+            {selected.name} / {selected.version}
+          </h2>
+          <h4>System</h4>
+          <pre className="prompt">{selected.system}</pre>
+          <h4>User</h4>
+          <pre className="prompt">{selected.user}</pre>
+        </section>
+      )}
+    </div>
   )
 }
