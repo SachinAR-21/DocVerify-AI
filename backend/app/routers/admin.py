@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.ai_client import ai_request
 from app.audit import log_action
 from app.database import get_db
 from app.deps import require_admin
@@ -124,3 +125,41 @@ def stats(db: Session = Depends(get_db), admin: User = Depends(require_admin)):
         applications_by_status={s.value: count for s, count in apps},
         documents_total=db.scalar(select(func.count()).select_from(Document)) or 0,
     )
+
+
+# ---------- AI service: knowledge base and prompts (Phase 3) ----------
+@router.get("/ai/status")
+def ai_status(admin: User = Depends(require_admin)):
+    return ai_request("GET", "/health")
+
+
+@router.get("/knowledge-base")
+def knowledge_base(admin: User = Depends(require_admin)):
+    return ai_request("GET", "/knowledge-base")
+
+
+@router.post("/knowledge-base")
+async def upload_knowledge_base_document(
+    file: UploadFile = File(...), db: Session = Depends(get_db), admin: User = Depends(require_admin)
+):
+    content = await file.read()
+    result = ai_request("POST", "/knowledge-base", files={"file": (file.filename, content, file.content_type)})
+    log_action(db, admin.id, "knowledge_base_updated", details=f"{result['source']} ({result['chunks']} chunks)")
+    return result
+
+
+@router.post("/knowledge-base/reindex")
+def reindex_knowledge_base(db: Session = Depends(get_db), admin: User = Depends(require_admin)):
+    result = ai_request("POST", "/knowledge-base/reindex")
+    log_action(db, admin.id, "knowledge_base_reindexed", details=f"{len(result)} documents")
+    return result
+
+
+@router.get("/prompts")
+def prompts(admin: User = Depends(require_admin)):
+    return ai_request("GET", "/prompts")
+
+
+@router.get("/prompts/{name}/{version}")
+def prompt(name: str, version: str, admin: User = Depends(require_admin)):
+    return ai_request("GET", f"/prompts/{name}/{version}")
