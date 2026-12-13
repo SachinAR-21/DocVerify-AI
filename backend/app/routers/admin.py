@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from app.ai_client import ai_request
 from app.audit import log_action
 from app.database import get_db
 from app.deps import require_admin
@@ -47,9 +48,7 @@ def create_user(data: UserCreateIn, db: Session = Depends(get_db), admin: User =
 
 
 @router.patch("/users/{user_id}", response_model=UserOut)
-def update_user(
-    user_id: int, data: UserUpdateIn, db: Session = Depends(get_db), admin: User = Depends(require_admin)
-):
+def update_user(user_id: int, data: UserUpdateIn, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
     user = db.get(User, user_id)
     if user is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "User not found")
@@ -76,9 +75,7 @@ def list_document_types(db: Session = Depends(get_db), admin: User = Depends(req
 
 
 @router.post("/document-types", response_model=DocumentTypeOut, status_code=status.HTTP_201_CREATED)
-def create_document_type(
-    data: DocumentTypeIn, db: Session = Depends(get_db), admin: User = Depends(require_admin)
-):
+def create_document_type(data: DocumentTypeIn, db: Session = Depends(get_db), admin: User = Depends(require_admin)):
     if db.scalar(select(DocumentType).where(func.lower(DocumentType.name) == data.name.lower())):
         raise HTTPException(status.HTTP_409_CONFLICT, "A document type with this name already exists")
     doc_type = DocumentType(**data.model_dump())
@@ -100,9 +97,7 @@ def update_document_type(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Document type not found")
     for field, value in data.model_dump(exclude_none=True).items():
         setattr(doc_type, field, value)
-    log_action(
-        db, admin.id, "document_type_updated", "document_type", doc_type.id, doc_type.name, commit=False
-    )
+    log_action(db, admin.id, "document_type_updated", "document_type", doc_type.id, doc_type.name, commit=False)
     db.commit()
     return doc_type
 
@@ -130,3 +125,41 @@ def stats(db: Session = Depends(get_db), admin: User = Depends(require_admin)):
         applications_by_status={s.value: count for s, count in apps},
         documents_total=db.scalar(select(func.count()).select_from(Document)) or 0,
     )
+
+
+# ---------- AI service: knowledge base and prompts (Phase 3) ----------
+@router.get("/ai/status")
+def ai_status(admin: User = Depends(require_admin)):
+    return ai_request("GET", "/health")
+
+
+@router.get("/knowledge-base")
+def knowledge_base(admin: User = Depends(require_admin)):
+    return ai_request("GET", "/knowledge-base")
+
+
+@router.post("/knowledge-base")
+async def upload_knowledge_base_document(
+    file: UploadFile = File(...), db: Session = Depends(get_db), admin: User = Depends(require_admin)
+):
+    content = await file.read()
+    result = ai_request("POST", "/knowledge-base", files={"file": (file.filename, content, file.content_type)})
+    log_action(db, admin.id, "knowledge_base_updated", details=f"{result['source']} ({result['chunks']} chunks)")
+    return result
+
+
+@router.post("/knowledge-base/reindex")
+def reindex_knowledge_base(db: Session = Depends(get_db), admin: User = Depends(require_admin)):
+    result = ai_request("POST", "/knowledge-base/reindex")
+    log_action(db, admin.id, "knowledge_base_reindexed", details=f"{len(result)} documents")
+    return result
+
+
+@router.get("/prompts")
+def prompts(admin: User = Depends(require_admin)):
+    return ai_request("GET", "/prompts")
+
+
+@router.get("/prompts/{name}/{version}")
+def prompt(name: str, version: str, admin: User = Depends(require_admin)):
+    return ai_request("GET", f"/prompts/{name}/{version}")

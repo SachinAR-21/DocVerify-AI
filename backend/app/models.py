@@ -1,7 +1,7 @@
 import enum
 from datetime import UTC, datetime
 
-from sqlalchemy import Boolean, DateTime, Enum, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Enum, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -74,9 +74,7 @@ class Application(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     applicant_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     programme: Mapped[str] = mapped_column(String(200))
-    status: Mapped[ApplicationStatus] = mapped_column(
-        Enum(ApplicationStatus), default=ApplicationStatus.draft
-    )
+    status: Mapped[ApplicationStatus] = mapped_column(Enum(ApplicationStatus), default=ApplicationStatus.draft)
     reviewer_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, onupdate=utcnow)
@@ -89,6 +87,9 @@ class Application(Base):
     )
     decisions: Mapped[list["Decision"]] = relationship(
         back_populates="application", cascade="all, delete-orphan", order_by="Decision.id"
+    )
+    ai_reports: Mapped[list["AIReport"]] = relationship(
+        back_populates="application", cascade="all, delete-orphan", order_by="AIReport.id"
     )
 
 
@@ -136,3 +137,27 @@ class AuditLog(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow, index=True)
 
     user: Mapped[User | None] = relationship()
+
+
+class AIReport(Base):
+    """Result of one AI verification run for an application (Phase 3).
+    The full report from the AI service is stored as JSON, together with the model and prompt versions
+    that produced it, so every AI result can be traced later."""
+
+    __tablename__ = "ai_reports"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    application_id: Mapped[int] = mapped_column(ForeignKey("applications.id"), index=True)
+    status: Mapped[str] = mapped_column(String(20), default="running")  # running | done | error
+    result: Mapped[str | None] = mapped_column(String(20), nullable=True)  # verified | needs_review | rejected
+    confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
+    summary: Mapped[str] = mapped_column(Text, default="")
+    report_json: Mapped[str] = mapped_column(Text, default="")
+    provider: Mapped[str] = mapped_column(String(50), default="")
+    model: Mapped[str] = mapped_column(String(100), default="")
+    prompt_versions: Mapped[str] = mapped_column(String(200), default="")
+    error: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utcnow)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    application: Mapped[Application] = relationship(back_populates="ai_reports")

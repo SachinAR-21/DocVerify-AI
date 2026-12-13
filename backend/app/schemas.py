@@ -91,6 +91,21 @@ class DecisionOut(ORMModel):
     reviewer: UserOut
 
 
+class AIReportOut(ORMModel):
+    id: int
+    status: str
+    result: str | None
+    confidence: float | None
+    summary: str
+    provider: str
+    model: str
+    prompt_versions: str
+    error: str
+    created_at: datetime
+    finished_at: datetime | None
+    report: dict | None = None  # full report from the AI service (documents, checks, sources)
+
+
 class ApplicationOut(ORMModel):
     id: int
     programme: str
@@ -101,12 +116,15 @@ class ApplicationOut(ORMModel):
     applicant: UserOut
     reviewer: UserOut | None
     document_count: int = 0
+    ai_status: str | None = None  # only filled for reviewers and admins
+    ai_result: str | None = None
 
 
 class ApplicationDetailOut(ApplicationOut):
     documents: list[DocumentOut]
     decisions: list[DecisionOut]
     missing_document_types: list[DocumentTypeOut] = []
+    ai_report: AIReportOut | None = None
 
 
 class DecisionIn(BaseModel):

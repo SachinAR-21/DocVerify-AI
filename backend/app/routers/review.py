@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.ai_client import RESULT_FOR_DECISION, latest_report, run_verification, start_verification
 from app.audit import log_action
 from app.database import get_db
 from app.deps import require_staff
@@ -46,7 +47,11 @@ def review_queue(
     if mine:
         query = query.where(Application.reviewer_id == user.id)
     query = query.order_by(SORT_OPTIONS.get(sort, SORT_OPTIONS["oldest"]), Application.id)
-    return [to_out(a) for a in db.scalars(query).all()]
+    applications = [to_out(a, include_ai=True) for a in db.scalars(query).all()]
+    if sort == "ai":  # problems first: rejected, needs review, not checked yet, verified
+        order = {"rejected": 0, "needs_review": 1, None: 2, "verified": 3}
+        applications.sort(key=lambda a: order.get(a.ai_result, 2))
+    return applications
 
 
 def get_open_application(db: Session, app_id: int) -> Application:
@@ -68,17 +73,34 @@ def start_review(app_id: int, db: Session = Depends(get_db), user: User = Depend
     app.status = ApplicationStatus.in_review
     log_action(db, user.id, "review_started", "application", app.id, commit=False)
     db.commit()
-    return to_detail(db, app)
+    return to_detail(db, app, include_ai=True)
 
 
 @router.post("/applications/{app_id}/decision", response_model=ApplicationDetailOut)
-def make_decision(
-    app_id: int, data: DecisionIn, db: Session = Depends(get_db), user: User = Depends(require_staff)
-):
+def make_decision(app_id: int, data: DecisionIn, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     app = get_open_application(db, app_id)
     comment = data.comment.strip()
     if data.decision != DecisionType.accept and not comment:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, "Please write a comment for the applicant")
+
+    # the reviewer can always decide differently from the AI, but has to say why (US-10)
+    report = latest_report(app)
+    ai_result = report.result if report and report.status == "done" else None
+    if ai_result and ai_result != RESULT_FOR_DECISION[data.decision.value]:
+        if not comment:
+            raise HTTPException(
+                status.HTTP_400_BAD_REQUEST,
+                f"The AI result was '{ai_result.replace('_', ' ')}'. Please explain why you decide differently.",
+            )
+        log_action(
+            db,
+            user.id,
+            "ai_override",
+            "application",
+            app.id,
+            f"AI: {ai_result}, reviewer: {data.decision.value}. {comment}",
+            commit=False,
+        )
 
     db.add(Decision(application_id=app.id, reviewer_id=user.id, decision=data.decision, comment=comment))
     app.status = DECISION_TO_STATUS[data.decision]
@@ -86,4 +108,26 @@ def make_decision(
     log_action(db, user.id, f"decision_{data.decision.value}", "application", app.id, comment, commit=False)
     db.commit()
     db.refresh(app)
-    return to_detail(db, app)
+    return to_detail(db, app, include_ai=True)
+
+
+@router.post("/applications/{app_id}/verify", response_model=ApplicationDetailOut)
+def rerun_ai_verification(
+    app_id: int,
+    background_tasks: BackgroundTasks,
+    db: Session = Depends(get_db),
+    user: User = Depends(require_staff),
+):
+    """Runs the AI check again, e.g. after the knowledge base or the prompts were changed."""
+    app = db.get(Application, app_id)
+    if app is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Application not found")
+    if not app.documents:
+        raise HTTPException(status.HTTP_400_BAD_REQUEST, "The application has no documents")
+    report = latest_report(app)
+    if report and report.status == "running":
+        raise HTTPException(status.HTTP_409_CONFLICT, "The AI check is already running")
+    log_action(db, user.id, "ai_verification_requested", "application", app.id, commit=False)
+    background_tasks.add_task(run_verification, start_verification(db, app).id)
+    db.refresh(app)
+    return to_detail(db, app, include_ai=True)
