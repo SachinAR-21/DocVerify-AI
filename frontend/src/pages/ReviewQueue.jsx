@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api, formatDate } from '../api'
 import { useAuth } from '../auth'
+import { AIResultBadge } from '../components/AIReport'
 import StatusBadge from '../components/StatusBadge'
 
 const STATUS_OPTIONS = [
@@ -60,6 +61,7 @@ export default function ReviewQueue() {
           Sort
           <select value={filters.sort} onChange={update('sort')}>
             <option value="oldest">Oldest first</option>
+            <option value="ai">AI result (problems first)</option>
             <option value="newest">Newest first</option>
             <option value="programme">Programme</option>
           </select>
@@ -79,6 +81,7 @@ export default function ReviewQueue() {
               <th>Applicant</th>
               <th>Programme</th>
               <th>Status</th>
+              <th>AI result</th>
               <th>Documents</th>
               <th>Submitted</th>
               <th>Reviewer</th>
@@ -93,6 +96,9 @@ export default function ReviewQueue() {
                 <td>{a.programme}</td>
                 <td>
                   <StatusBadge status={a.status} />
+                </td>
+                <td>
+                  <AIResultBadge result={a.ai_result} status={a.ai_status} />
                 </td>
                 <td>{a.document_count}</td>
                 <td>{formatDate(a.submitted_at)}</td>

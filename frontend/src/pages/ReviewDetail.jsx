@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, formatDate, formatSize, openDocument } from '../api'
 import { useAuth } from '../auth'
+import AIReport from '../components/AIReport'
 import StatusBadge from '../components/StatusBadge'
 
 const DECISION_LABELS = {
@@ -18,12 +19,35 @@ export default function ReviewDetail() {
   const [comment, setComment] = useState('')
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
 
   useEffect(() => {
     api(`/api/applications/${id}`)
       .then(setApp)
       .catch((err) => setError(err.message))
   }, [id])
+
+  // while the AI check is running, ask the server again every 3 seconds
+  const aiRunning = app?.ai_report?.status === 'running'
+  useEffect(() => {
+    if (!aiRunning) return undefined
+    const timer = setInterval(() => {
+      api(`/api/applications/${id}`).then(setApp).catch(() => {})
+    }, 3000)
+    return () => clearInterval(timer)
+  }, [aiRunning, id])
+
+  async function rerunAI() {
+    setError('')
+    setBusy(true)
+    try {
+      setApp(await api(`/api/review/applications/${id}/verify`, { method: 'POST' }))
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setBusy(false)
+    }
+  }
 
   async function startReview() {
     setError('')
@@ -132,10 +156,9 @@ export default function ReviewDetail() {
         </section>
       </div>
 
+      <AIReport report={app.ai_report} onRerun={rerunAI} busy={busy} />
+
       <h2>Documents</h2>
-      <p className="muted small">
-        The AI verification report will be shown here in Phase 3. For now the documents are checked manually.
-      </p>
       <table>
         <thead>
           <tr>
