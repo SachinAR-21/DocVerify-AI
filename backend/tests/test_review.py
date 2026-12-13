@@ -33,18 +33,14 @@ def test_start_review_marks_in_progress(client, applicant, reviewer):
 
 def test_accept_application(client, applicant, reviewer):
     app_id = submitted_application(client, applicant)
-    response = client.post(
-        f"/api/review/applications/{app_id}/decision", headers=reviewer, json={"decision": "accept"}
-    )
+    response = client.post(f"/api/review/applications/{app_id}/decision", headers=reviewer, json={"decision": "accept"})
     assert response.status_code == 200
     assert response.json()["status"] == "accepted"
 
 
 def test_reject_needs_comment(client, applicant, reviewer):
     app_id = submitted_application(client, applicant)
-    response = client.post(
-        f"/api/review/applications/{app_id}/decision", headers=reviewer, json={"decision": "reject"}
-    )
+    response = client.post(f"/api/review/applications/{app_id}/decision", headers=reviewer, json={"decision": "reject"})
     assert response.status_code == 400
 
 
@@ -62,9 +58,7 @@ def test_request_documents_lets_applicant_upload_again(client, applicant, review
 
     type_id = client.get("/api/document-types", headers=applicant).json()[1]["id"]
     assert upload(client, applicant, app_id, type_id).status_code == 201
-    assert (
-        client.post(f"/api/applications/{app_id}/submit", headers=applicant).json()["status"] == "submitted"
-    )
+    assert client.post(f"/api/applications/{app_id}/submit", headers=applicant).json()["status"] == "submitted"
 
 
 def test_reviewer_can_download_document(client, applicant, reviewer):

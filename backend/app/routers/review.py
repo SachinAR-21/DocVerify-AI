@@ -72,9 +72,7 @@ def start_review(app_id: int, db: Session = Depends(get_db), user: User = Depend
 
 
 @router.post("/applications/{app_id}/decision", response_model=ApplicationDetailOut)
-def make_decision(
-    app_id: int, data: DecisionIn, db: Session = Depends(get_db), user: User = Depends(require_staff)
-):
+def make_decision(app_id: int, data: DecisionIn, db: Session = Depends(get_db), user: User = Depends(require_staff)):
     app = get_open_application(db, app_id)
     comment = data.comment.strip()
     if data.decision != DecisionType.accept and not comment:

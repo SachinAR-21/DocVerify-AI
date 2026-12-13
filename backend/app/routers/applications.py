@@ -50,9 +50,7 @@ def list_active_document_types(db: Session = Depends(get_db), user: User = Depen
 
 
 @router.post("/applications", response_model=ApplicationOut, status_code=status.HTTP_201_CREATED)
-def create_application(
-    data: ApplicationIn, db: Session = Depends(get_db), user: User = Depends(require_applicant)
-):
+def create_application(data: ApplicationIn, db: Session = Depends(get_db), user: User = Depends(require_applicant)):
     app = Application(applicant_id=user.id, programme=data.programme.strip())
     db.add(app)
     db.commit()
