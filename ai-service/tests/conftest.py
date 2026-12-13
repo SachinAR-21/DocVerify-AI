@@ -21,12 +21,20 @@ os.environ["PROMPTS_DIR"] = str(ROOT / "prompts")
 from fastapi.testclient import TestClient  # noqa: E402
 
 from app.main import app  # noqa: E402
+from app.rag import KnowledgeBase  # noqa: E402
 
 
 @pytest.fixture()
 def client():
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture(scope="session")
+def kb():
+    knowledge_base = KnowledgeBase()
+    knowledge_base.ingest_directory()
+    return knowledge_base
 
 
 def sample(name: str) -> bytes:
