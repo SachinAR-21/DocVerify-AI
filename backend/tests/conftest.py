@@ -8,6 +8,7 @@ _tmp = tempfile.mkdtemp()
 os.environ.setdefault("DATABASE_URL", f"sqlite:///{_tmp}/test.db")
 os.environ["UPLOAD_DIR"] = f"{_tmp}/uploads"
 os.environ["QDRANT_URL"] = "http://127.0.0.1:1"  # not running during unit tests
+os.environ["AI_SERVICE_URL"] = "http://127.0.0.1:1"  # tests replace the AI service with a fake
 os.environ["ADMIN_EMAIL"] = "admin@example.com"
 os.environ["ADMIN_PASSWORD"] = "Admin12345"
 os.environ["REVIEWER_EMAIL"] = "reviewer@example.com"
