@@ -126,6 +126,8 @@ jobs:
           done
           cat ai.json
           grep -q '"status":"ok"' ai.json
+      - name: End-to-end test (upload, submit, AI check)
+        run: python3 scripts/smoke_test.py http://localhost:8080
       - name: Show logs if something failed
         if: failure()
         run: docker compose logs
