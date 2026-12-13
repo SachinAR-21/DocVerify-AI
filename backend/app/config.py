@@ -17,6 +17,11 @@ class Settings(BaseSettings):
     max_upload_mb: int = 10
 
     qdrant_url: str = "http://localhost:6333"
+
+    # AI service (Phase 3)
+    ai_service_url: str = "http://localhost:8001"
+    ai_timeout_seconds: int = 300
+    ai_enabled: bool = True  # run the AI check automatically when an application is submitted
     cors_origins: str = "http://localhost:5173,http://localhost:8080"
 
     # first admin account, created on startup if it does not exist yet
