@@ -26,6 +26,7 @@ class Settings(BaseSettings):
     collection_name: str = "knowledge_base"
     top_k: int = 4
     chunk_size: int = 700
+    chunking: str = "heading"  # heading = split by headings first | fixed = fixed-size windows (for comparison)
     chunk_overlap: int = 100
 
     # --- files ---

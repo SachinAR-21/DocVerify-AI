@@ -54,6 +54,17 @@ def chunk_text(text: str, source: str, size: int, overlap: int) -> list[dict]:
     ]
 
 
+def chunk_fixed(text: str, source: str, size: int, overlap: int) -> list[dict]:
+    """Simple alternative: windows of `size` characters, ignoring the document structure.
+    Only used to compare chunking strategies in the evaluation (Phase 4)."""
+    text = " ".join(text.split())
+    chunks, start = [], 0
+    while start < len(text):
+        chunks.append(text[start : start + size])
+        start += max(1, size - overlap)
+    return [{"source": source, "section": f"part {i + 1}", "text": c, "index": i} for i, c in enumerate(chunks)]
+
+
 # ---------------------------------------------------------------- embeddings
 class HashEmbedder:
     """Very simple embedding without a model (feature hashing of words and word pairs).
@@ -132,7 +143,8 @@ class KnowledgeBase:
         """Adds (or replaces) one knowledge-base document. Returns the number of chunks."""
         self.ensure_collection()
         self.delete_document(source)
-        chunks = chunk_text(text, source, self.settings.chunk_size, self.settings.chunk_overlap)
+        chunker = chunk_fixed if self.settings.chunking == "fixed" else chunk_text
+        chunks = chunker(text, source, self.settings.chunk_size, self.settings.chunk_overlap)
         if not chunks:
             return 0
         vectors = self.embedder.embed([c["text"] for c in chunks])
