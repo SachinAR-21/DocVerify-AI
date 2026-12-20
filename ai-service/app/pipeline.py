@@ -100,7 +100,9 @@ def verify_document(
         warnings.append(f"classification failed: {exc}")
         detected = selected
     checks.append(rules.type_match(selected, detected))
-    doc_type = selected if selected != "other" else detected
+    # extract the fields of what the document really is (e.g. a degree uploaded as transcript),
+    # so the reviewer still sees useful data; the type check above already flags the mismatch
+    doc_type = detected if detected != "other" else selected
 
     # 2. extract fields
     field_list = FIELDS[doc_type]
@@ -148,6 +150,7 @@ def verify_document(
     checks.append(rules.completeness(fields, doc_type))
     checks += guardrails.clean_checks(raw, {c["id"] for c in chunks}, warnings)
     checks += rules.validity(fields, doc_type, today)
+    checks += rules.authenticity(text, fields, doc_type)
     confidence = guardrails.clamp(raw.get("confidence"))
     result = guardrails.final_result(str(raw.get("result")), confidence, checks, settings.min_confidence_verified)
 
