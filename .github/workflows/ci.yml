@@ -87,9 +87,9 @@ jobs:
         run: pip install -r requirements-dev.txt
       - name: Lint (ruff)
         run: |
-          ruff check .
-          ruff format --check .
-      - name: Run tests (offline model, Qdrant in memory)
+          ruff check . ../evaluation
+          ruff format --check . ../evaluation
+      - name: Run tests (offline model, Qdrant in memory, incl. regression test on the labelled dataset)
         run: pytest
 
   docker:
