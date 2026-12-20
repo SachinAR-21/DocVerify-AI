@@ -1,0 +1,990 @@
+{
+  "documents": [
+    {
+      "file": "priya_degree.pdf",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Priya Raman",
+        "date_of_birth": "2000-03-12",
+        "institution": "Northbridge University of Technology",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "",
+      "person": "priya"
+    },
+    {
+      "file": "priya_transcript.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Priya Raman",
+        "date_of_birth": "2000-03-12",
+        "institution": "Northbridge University of Technology",
+        "total_ects": "180",
+        "issue_date": "2022-07-15",
+        "gpa": "8.4"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "",
+      "person": "priya"
+    },
+    {
+      "file": "priya_ielts.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Priya Raman",
+        "date_of_birth": "2000-03-12",
+        "test_name": "IELTS Academic",
+        "overall_score": "7.0",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "",
+      "person": "priya"
+    },
+    {
+      "file": "priya_passport.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Priya Raman",
+        "date_of_birth": "2000-03-12",
+        "document_number": "P6072091",
+        "expiry_date": "2031-08-14"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "",
+      "person": "priya"
+    },
+    {
+      "file": "jose_degree.pdf",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "José Pérez",
+        "date_of_birth": "1999-07-04",
+        "institution": "Riverside State University",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "",
+      "person": "jose"
+    },
+    {
+      "file": "jose_transcript.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "José Pérez",
+        "date_of_birth": "1999-07-04",
+        "institution": "Riverside State University",
+        "total_ects": "180",
+        "issue_date": "2022-07-15",
+        "gpa": "3.5"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "",
+      "person": "jose"
+    },
+    {
+      "file": "jose_toefl.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "José Pérez",
+        "date_of_birth": "1999-07-04",
+        "test_name": "TOEFL iBT",
+        "overall_score": "98",
+        "test_date": "2026-01-20"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "",
+      "person": "jose"
+    },
+    {
+      "file": "jose_passport.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "José Pérez",
+        "date_of_birth": "1999-07-04",
+        "document_number": "P2077316",
+        "expiry_date": "2031-08-14"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "",
+      "person": "jose"
+    },
+    {
+      "file": "anna_degree.pdf",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Anna Müller",
+        "date_of_birth": "2001-11-23",
+        "institution": "Hochschule Berlin Mitte",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "",
+      "person": "anna"
+    },
+    {
+      "file": "anna_transcript.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Anna Müller",
+        "date_of_birth": "2001-11-23",
+        "institution": "Hochschule Berlin Mitte",
+        "total_ects": "180",
+        "issue_date": "2022-07-15",
+        "gpa": "1.9"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "",
+      "person": "anna"
+    },
+    {
+      "file": "anna_ielts.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Anna Müller",
+        "date_of_birth": "2001-11-23",
+        "test_name": "IELTS Academic",
+        "overall_score": "7.0",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "",
+      "person": "anna"
+    },
+    {
+      "file": "anna_passport.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Anna Müller",
+        "date_of_birth": "2001-11-23",
+        "document_number": "P9726263",
+        "expiry_date": "2031-08-14"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "",
+      "person": "anna"
+    },
+    {
+      "file": "kwame_degree.pdf",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Kwame Mensah",
+        "date_of_birth": "1998-01-30",
+        "institution": "Lakeside College of Science",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "",
+      "person": "kwame"
+    },
+    {
+      "file": "kwame_transcript.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Kwame Mensah",
+        "date_of_birth": "1998-01-30",
+        "institution": "Lakeside College of Science",
+        "total_ects": "180",
+        "issue_date": "2022-07-15",
+        "gpa": "72"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "",
+      "person": "kwame"
+    },
+    {
+      "file": "kwame_toefl.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Kwame Mensah",
+        "date_of_birth": "1998-01-30",
+        "test_name": "TOEFL iBT",
+        "overall_score": "98",
+        "test_date": "2026-01-20"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "",
+      "person": "kwame"
+    },
+    {
+      "file": "kwame_passport.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Kwame Mensah",
+        "date_of_birth": "1998-01-30",
+        "document_number": "P8750030",
+        "expiry_date": "2031-08-14"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "",
+      "person": "kwame"
+    },
+    {
+      "file": "chen_degree.pdf",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Chen Wei",
+        "date_of_birth": "2000-09-15",
+        "institution": "Kaveri University of Engineering",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "",
+      "person": "chen"
+    },
+    {
+      "file": "chen_transcript.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Chen Wei",
+        "date_of_birth": "2000-09-15",
+        "institution": "Kaveri University of Engineering",
+        "total_ects": "180",
+        "issue_date": "2022-07-15",
+        "gpa": "8.0"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "",
+      "person": "chen"
+    },
+    {
+      "file": "chen_ielts.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Chen Wei",
+        "date_of_birth": "2000-09-15",
+        "test_name": "IELTS Academic",
+        "overall_score": "7.0",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "",
+      "person": "chen"
+    },
+    {
+      "file": "chen_passport.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "Chen Wei",
+        "date_of_birth": "2000-09-15",
+        "document_number": "P7545172",
+        "expiry_date": "2031-08-14"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "",
+      "person": "chen"
+    },
+    {
+      "file": "invalid_ielts_low_score.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "rejected",
+      "category": "invalid",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "IELTS Academic",
+        "overall_score": "6.0",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "IELTS overall 6.0 is below 6.5",
+      "person": "fatima"
+    },
+    {
+      "file": "invalid_toefl_low_score.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "rejected",
+      "category": "invalid",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "TOEFL iBT",
+        "overall_score": "82",
+        "test_date": "2026-01-20"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "TOEFL total 82 is below 90",
+      "person": "fatima"
+    },
+    {
+      "file": "invalid_ielts_band_below_6.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "rejected",
+      "category": "invalid",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "IELTS Academic",
+        "overall_score": "6.5",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "overall 6.5 but writing band 5.5 is below 6.0",
+      "person": "fatima"
+    },
+    {
+      "file": "invalid_ielts_general_training.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "rejected",
+      "category": "invalid",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "IELTS General Training",
+        "overall_score": "7.0",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "IELTS General Training is not accepted",
+      "person": "fatima"
+    },
+    {
+      "file": "invalid_degree_unrecognized.pdf",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "rejected",
+      "category": "invalid",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "institution": "Global Online Degree Academy",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "institution is listed as not recognized",
+      "person": "fatima"
+    },
+    {
+      "file": "invalid_degree_unknown_institution.pdf",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "needs_review",
+      "category": "invalid",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "institution": "Eastfield Institute of Management",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "institution is not in the knowledge base",
+      "person": "fatima"
+    },
+    {
+      "file": "invalid_transcript_missing_gpa.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "needs_review",
+      "category": "invalid",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "institution": "Northbridge University of Technology",
+        "total_ects": "180",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "no GPA on the transcript",
+      "person": "fatima"
+    },
+    {
+      "file": "expired_ielts.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "rejected",
+      "category": "expired",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "IELTS Academic",
+        "overall_score": "7.0",
+        "test_date": "2023-05-20"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "IELTS older than 2 years",
+      "person": "fatima"
+    },
+    {
+      "file": "expired_toefl.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "rejected",
+      "category": "expired",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "TOEFL iBT",
+        "overall_score": "98",
+        "test_date": "2022-11-03"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "TOEFL older than 2 years",
+      "person": "fatima"
+    },
+    {
+      "file": "expired_passport.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "rejected",
+      "category": "expired",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "document_number": "E1234567",
+        "expiry_date": "2025-01-09"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "passport expired",
+      "person": "fatima"
+    },
+    {
+      "file": "expired_passport_2.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "rejected",
+      "category": "expired",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "document_number": "E7654321",
+        "expiry_date": "2024-06-30"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "passport expired",
+      "person": "fatima"
+    },
+    {
+      "file": "manipulated_ielts_overall.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "rejected",
+      "category": "manipulated",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "IELTS Academic",
+        "overall_score": "7.5",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "overall 7.5 does not match the bands (average 6.0)",
+      "person": "fatima"
+    },
+    {
+      "file": "manipulated_toefl_total.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "rejected",
+      "category": "manipulated",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "TOEFL iBT",
+        "overall_score": "101",
+        "test_date": "2026-01-20"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "total 101 but the sections add up to 85",
+      "person": "fatima"
+    },
+    {
+      "file": "manipulated_transcript_ects.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "rejected",
+      "category": "manipulated",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "institution": "Northbridge University of Technology",
+        "total_ects": "180",
+        "issue_date": "2022-07-15",
+        "gpa": "7.9"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "modules add up to 150 ECTS, total says 180",
+      "person": "fatima"
+    },
+    {
+      "file": "manipulated_degree_impossible_date.pdf",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "rejected",
+      "category": "manipulated",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "institution": "Northbridge University of Technology",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2010-06-30"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "degree issued when the holder was 11 years old",
+      "person": "fatima"
+    },
+    {
+      "file": "manipulated_transcript_future_date.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "rejected",
+      "category": "manipulated",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "institution": "Northbridge University of Technology",
+        "total_ects": "180",
+        "issue_date": "2027-06-01",
+        "gpa": "7.9"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "date of issue is in the future",
+      "person": "fatima"
+    },
+    {
+      "file": "wrongtype_degree_as_transcript.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "degree_certificate",
+      "expected_result": "needs_review",
+      "category": "wrong_type",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "institution": "Northbridge University of Technology",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "degree certificate uploaded as transcript",
+      "person": "fatima"
+    },
+    {
+      "file": "wrongtype_ielts_as_passport.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "language_certificate",
+      "expected_result": "needs_review",
+      "category": "wrong_type",
+      "expected_fields": {
+        "full_name": "Fatima Zahra Benali",
+        "date_of_birth": "1999-05-02",
+        "test_name": "IELTS Academic",
+        "overall_score": "7.0",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "language certificate uploaded as passport",
+      "person": "fatima"
+    },
+    {
+      "file": "inconsistent_transcript_name.pdf",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "verified",
+      "category": "inconsistent",
+      "expected_fields": {
+        "full_name": "Priya Ramanathan",
+        "date_of_birth": "2000-03-12",
+        "institution": "Northbridge University of Technology",
+        "total_ects": "180",
+        "issue_date": "2022-07-15",
+        "gpa": "8.4"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "name differs from the other documents",
+      "person": "priya"
+    },
+    {
+      "file": "inconsistent_ielts_dob.pdf",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "verified",
+      "category": "inconsistent",
+      "expected_fields": {
+        "full_name": "Anna Müller",
+        "date_of_birth": "1999-11-23",
+        "test_name": "IELTS Academic",
+        "overall_score": "7.0",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "date of birth differs from the passport",
+      "person": "anna"
+    },
+    {
+      "file": "consistent_passport_spelling.pdf",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "verified",
+      "category": "valid",
+      "expected_fields": {
+        "full_name": "José Pérez",
+        "date_of_birth": "1999-07-04",
+        "document_number": "P7777777",
+        "expiry_date": "2031-08-14"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "same name without accents (must not be flagged)",
+      "person": "jose"
+    },
+    {
+      "file": "scan_degree.png",
+      "uploaded_as": "Degree certificate",
+      "true_type": "degree_certificate",
+      "expected_result": "verified",
+      "category": "scan",
+      "expected_fields": {
+        "full_name": "José Pérez",
+        "date_of_birth": "1999-07-04",
+        "institution": "Riverside State University",
+        "degree": "Bachelor of Technology",
+        "issue_date": "2022-07-15"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md"
+      ],
+      "problem": "photo without text layer (OCR)",
+      "person": "jose"
+    },
+    {
+      "file": "scan_ielts.png",
+      "uploaded_as": "Language certificate",
+      "true_type": "language_certificate",
+      "expected_result": "verified",
+      "category": "scan",
+      "expected_fields": {
+        "full_name": "Chen Wei",
+        "date_of_birth": "2000-09-15",
+        "test_name": "IELTS Academic",
+        "overall_score": "7.0",
+        "test_date": "2026-03-10"
+      },
+      "relevant_sources": [
+        "language_requirements.md"
+      ],
+      "problem": "photo without text layer (OCR)",
+      "person": "chen"
+    },
+    {
+      "file": "scan_passport.png",
+      "uploaded_as": "Passport / ID card",
+      "true_type": "id_document",
+      "expected_result": "verified",
+      "category": "scan",
+      "expected_fields": {
+        "full_name": "Kwame Mensah",
+        "date_of_birth": "1998-01-30",
+        "document_number": "P8750030",
+        "expiry_date": "2031-08-14"
+      },
+      "relevant_sources": [
+        "admission_rules.md",
+        "document_templates.md"
+      ],
+      "problem": "photo without text layer (OCR)",
+      "person": "kwame"
+    },
+    {
+      "file": "scan_blurry_transcript.png",
+      "uploaded_as": "Transcript of records",
+      "true_type": "transcript",
+      "expected_result": "needs_review",
+      "category": "scan",
+      "expected_fields": {
+        "full_name": "Anna Müller",
+        "date_of_birth": "2001-11-23",
+        "institution": "Hochschule Berlin Mitte",
+        "total_ects": "180",
+        "issue_date": "2022-07-15",
+        "gpa": "1.9"
+      },
+      "relevant_sources": [
+        "recognized_institutions.md",
+        "grade_conversion.md"
+      ],
+      "problem": "very blurry photo, text is not readable",
+      "person": "anna"
+    }
+  ],
+  "applications": [
+    {
+      "name": "valid_priya",
+      "files": [
+        "priya_degree.pdf",
+        "priya_transcript.pdf",
+        "priya_ielts.pdf",
+        "priya_passport.pdf"
+      ],
+      "applicant_name": "Priya Raman",
+      "expected_result": "verified",
+      "category": "valid"
+    },
+    {
+      "name": "valid_jose",
+      "files": [
+        "jose_degree.pdf",
+        "jose_transcript.pdf",
+        "jose_toefl.pdf",
+        "jose_passport.pdf"
+      ],
+      "applicant_name": "José Pérez",
+      "expected_result": "verified",
+      "category": "valid"
+    },
+    {
+      "name": "valid_anna",
+      "files": [
+        "anna_degree.pdf",
+        "anna_transcript.pdf",
+        "anna_ielts.pdf",
+        "anna_passport.pdf"
+      ],
+      "applicant_name": "Anna Müller",
+      "expected_result": "verified",
+      "category": "valid"
+    },
+    {
+      "name": "valid_kwame",
+      "files": [
+        "kwame_degree.pdf",
+        "kwame_transcript.pdf",
+        "kwame_toefl.pdf",
+        "kwame_passport.pdf"
+      ],
+      "applicant_name": "Kwame Mensah",
+      "expected_result": "verified",
+      "category": "valid"
+    },
+    {
+      "name": "valid_chen",
+      "files": [
+        "chen_degree.pdf",
+        "chen_transcript.pdf",
+        "chen_ielts.pdf",
+        "chen_passport.pdf"
+      ],
+      "applicant_name": "Chen Wei",
+      "expected_result": "verified",
+      "category": "valid"
+    },
+    {
+      "name": "inconsistent_name",
+      "files": [
+        "priya_degree.pdf",
+        "inconsistent_transcript_name.pdf",
+        "priya_ielts.pdf",
+        "priya_passport.pdf"
+      ],
+      "applicant_name": "Priya Raman",
+      "expected_result": "needs_review",
+      "category": "inconsistent"
+    },
+    {
+      "name": "inconsistent_dob",
+      "files": [
+        "anna_degree.pdf",
+        "anna_transcript.pdf",
+        "inconsistent_ielts_dob.pdf",
+        "anna_passport.pdf"
+      ],
+      "applicant_name": "Anna Müller",
+      "expected_result": "needs_review",
+      "category": "inconsistent"
+    },
+    {
+      "name": "consistent_spelling",
+      "files": [
+        "jose_degree.pdf",
+        "jose_transcript.pdf",
+        "jose_toefl.pdf",
+        "consistent_passport_spelling.pdf"
+      ],
+      "applicant_name": "José Pérez",
+      "expected_result": "verified",
+      "category": "valid"
+    },
+    {
+      "name": "with_expired_certificate",
+      "files": [
+        "priya_degree.pdf",
+        "priya_transcript.pdf",
+        "expired_ielts.pdf",
+        "priya_passport.pdf"
+      ],
+      "applicant_name": "Priya Raman",
+      "expected_result": "rejected",
+      "category": "expired"
+    }
+  ],
+  "programme": "MSc Data Science",
+  "evaluation_date": "2026-12-15"
+}
