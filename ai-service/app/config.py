@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     llm_model: str = "claude-haiku-5-5"
     ollama_url: str = "http://ollama:11434"
     ollama_model: str = "llama3.1:8b"
+    ollama_num_ctx: int = 8192  # the default context (2048 tokens) is too small for the verify prompt
     llm_timeout_seconds: int = 90
 
     # --- embeddings + vector database ---

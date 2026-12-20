@@ -36,6 +36,15 @@ class LLMProvider:
     name = "base"
     model = ""
 
+    def __init__(self):
+        # counted for the evaluation (processing cost per document)
+        self.usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+
+    def count(self, input_tokens: int = 0, output_tokens: int = 0) -> None:
+        self.usage["calls"] += 1
+        self.usage["input_tokens"] += input_tokens or 0
+        self.usage["output_tokens"] += output_tokens or 0
+
     def complete(self, system: str, user: str) -> str:
         raise NotImplementedError
 
@@ -54,6 +63,7 @@ class AnthropicProvider(LLMProvider):
     def __init__(self, api_key: str, model: str, timeout: int):
         import anthropic
 
+        super().__init__()
         self.model = model
         self.client = anthropic.Anthropic(api_key=api_key, timeout=timeout)
 
@@ -65,14 +75,16 @@ class AnthropicProvider(LLMProvider):
             system=system,
             messages=[{"role": "user", "content": user}],
         )
+        self.count(response.usage.input_tokens, response.usage.output_tokens)
         return "".join(block.text for block in response.content if block.type == "text")
 
 
 class OllamaProvider(LLMProvider):
     name = "ollama"
 
-    def __init__(self, url: str, model: str, timeout: int):
-        self.url, self.model, self.timeout = url.rstrip("/"), model, timeout
+    def __init__(self, url: str, model: str, timeout: int, num_ctx: int = 8192):
+        super().__init__()
+        self.url, self.model, self.timeout, self.num_ctx = url.rstrip("/"), model, timeout, num_ctx
 
     def complete(self, system: str, user: str) -> str:
         response = httpx.post(
@@ -82,12 +94,14 @@ class OllamaProvider(LLMProvider):
                 "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
                 "format": "json",
                 "stream": False,
-                "options": {"temperature": 0},
+                "options": {"temperature": 0, "num_ctx": self.num_ctx},
             },
             timeout=self.timeout,
         )
         response.raise_for_status()
-        return response.json()["message"]["content"]
+        body = response.json()
+        self.count(body.get("prompt_eval_count", 0), body.get("eval_count", 0))
+        return body["message"]["content"]
 
 
 # ---------------------------------------------------------------- offline mock
@@ -130,6 +144,7 @@ class MockProvider(LLMProvider):
 
     def generate(self, task: str, template: PromptTemplate, variables: dict) -> dict:
         template.render(**variables)  # still check that the template and variables fit together
+        self.count()  # no tokens: the mock does not use a model
         return getattr(self, f"_{task}")(variables)
 
     def _classify(self, v: dict) -> dict:
@@ -258,5 +273,5 @@ def get_provider() -> LLMProvider:
             raise LLMError("LLM_PROVIDER=anthropic but ANTHROPIC_API_KEY is not set")
         return AnthropicProvider(s.anthropic_api_key, s.llm_model, s.llm_timeout_seconds)
     if provider == "ollama":
-        return OllamaProvider(s.ollama_url, s.ollama_model, s.llm_timeout_seconds)
+        return OllamaProvider(s.ollama_url, s.ollama_model, s.llm_timeout_seconds, s.ollama_num_ctx)
     return MockProvider()
