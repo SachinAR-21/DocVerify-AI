@@ -2,6 +2,7 @@
 
 import json
 import sys
+from argparse import Namespace
 from pathlib import Path
 
 import pytest
@@ -10,7 +11,7 @@ EVALUATION = Path(__file__).parents[2] / "evaluation"
 sys.path.insert(0, str(EVALUATION))
 
 import metrics  # noqa: E402
-import run_eval  # noqa: E402, F401
+import run_eval  # noqa: E402
 
 
 def test_binary_scores():
@@ -54,3 +55,29 @@ def test_dataset_labels_are_complete():
     for doc in labels["documents"]:
         assert (EVALUATION / "dataset" / doc["file"]).exists(), doc["file"]
         assert doc["expected_result"] in {"verified", "needs_review", "rejected"}
+
+
+def test_regression_on_the_labelled_dataset(kb):
+    """Runs the whole pipeline (offline model) on all 45 documents. If a change makes the AI checks worse,
+    this test fails in the CI pipeline. The 2 known misses need a real LLM (see the evaluation report)."""
+    args = Namespace(
+        name="ci",
+        llm="mock",
+        model="",
+        prompts="",
+        embedding="hash",
+        chunking="heading",
+        chunk_size=700,
+        top_k=4,
+        retrieval_only=False,
+        limit=0,
+        quiet=True,
+    )
+    result = run_eval.evaluate(args)
+    docs = result["documents"]
+    assert docs["accuracy_3_class"] >= 0.95
+    assert docs["binary"]["precision"] == 1.0  # no valid document is flagged
+    assert docs["by_category"]["manipulated"] == 1.0
+    assert docs["by_category"]["expired"] == 1.0
+    assert result["applications"]["accuracy"] == 1.0
+    assert docs["hallucination"]["invented_source_ids"] == 0

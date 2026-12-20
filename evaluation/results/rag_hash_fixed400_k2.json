@@ -1,0 +1,27 @@
+{
+  "name": "rag_hash_fixed400_k2",
+  "config": {
+    "llm": "mock",
+    "model": "",
+    "prompt_versions": {
+      "classify": "v1",
+      "extract": "v1",
+      "verify": "v2",
+      "report": "v1"
+    },
+    "embedding": "hash-384",
+    "chunking": "fixed",
+    "chunk_size": 400,
+    "top_k": 2,
+    "chunks": 24,
+    "documents": 45,
+    "evaluation_date": "2026-12-15"
+  },
+  "index_seconds": 0.01,
+  "retrieval": {
+    "hit@1": 0.8,
+    "hit@2": 0.8,
+    "mrr": 0.8,
+    "precision@2": 0.6111111111111112
+  }
+}
