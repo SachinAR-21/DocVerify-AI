@@ -1,0 +1,27 @@
+{
+  "name": "rag_hash_heading700_k4",
+  "config": {
+    "llm": "mock",
+    "model": "",
+    "prompt_versions": {
+      "classify": "v1",
+      "extract": "v1",
+      "verify": "v2",
+      "report": "v1"
+    },
+    "embedding": "hash-384",
+    "chunking": "heading",
+    "chunk_size": 700,
+    "top_k": 4,
+    "chunks": 28,
+    "documents": 45,
+    "evaluation_date": "2026-12-15"
+  },
+  "index_seconds": 0.01,
+  "retrieval": {
+    "hit@1": 0.7777777777777778,
+    "hit@4": 1.0,
+    "mrr": 0.8388888888888889,
+    "precision@4": 0.5055555555555555
+  }
+}
