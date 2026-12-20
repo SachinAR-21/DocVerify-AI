@@ -45,3 +45,53 @@ def test_consistency_across_documents():
 
 def test_unreadable_document():
     assert rules.readability("   ").status == "failed"
+
+
+IELTS_TEXT = "Listening: {}   Reading: {}   Writing: {}   Speaking: {}\nOverall band score: {}"
+
+
+def test_ielts_overall_must_match_the_bands():
+    fields = {"test_name": "IELTS Academic", "overall_score": "7.0"}
+    ok = rules.authenticity(IELTS_TEXT.format(7.5, 7.0, 6.5, 7.0, 7.0), fields, "language_certificate")
+    assert ok[0].status == "passed"
+    fields["overall_score"] = "7.5"
+    bad = rules.authenticity(IELTS_TEXT.format(6.0, 6.0, 6.5, 6.0, 7.5), fields, "language_certificate")
+    assert bad[0].status == "failed" and "6.0" in bad[0].explanation
+
+
+def test_ielts_rounding_to_half_bands():
+    # average 6.25 is rounded up to 6.5, average 6.125 down to 6.0
+    fields = {"test_name": "IELTS", "overall_score": "6.5"}
+    assert (
+        rules.authenticity(IELTS_TEXT.format(6.0, 6.5, 6.0, 6.5, 6.5), fields, "language_certificate")[0].status
+        == "passed"
+    )
+    fields["overall_score"] = "6.0"
+    assert (
+        rules.authenticity(IELTS_TEXT.format(6.0, 6.0, 6.5, 6.0, 6.0), fields, "language_certificate")[0].status
+        == "passed"
+    )
+
+
+def test_toefl_total_must_be_the_sum_of_sections():
+    text = "Reading: 20 Listening: 22 Speaking: 21 Writing: 22"
+    assert (
+        rules.authenticity(text, {"test_name": "TOEFL iBT", "overall_score": "85"}, "language_certificate")[0].status
+        == "passed"
+    )
+    assert (
+        rules.authenticity(text, {"test_name": "TOEFL iBT", "overall_score": "101"}, "language_certificate")[0].status
+        == "failed"
+    )
+
+
+def test_transcript_credits_must_add_up():
+    text = "Semester 1: M1 (6 ECTS); M2 (6 ECTS)\nSemester 2: M3 (6 ECTS)"
+    assert rules.authenticity(text, {"total_ects": "18"}, "transcript")[0].status == "passed"
+    assert rules.authenticity(text, {"total_ects": "30"}, "transcript")[0].status == "failed"
+    assert rules.authenticity("no course list", {"total_ects": "30"}, "transcript") == []
+
+
+def test_degree_can_not_be_issued_to_a_child():
+    check = rules.authenticity("", {"date_of_birth": "2000-03-12", "issue_date": "2010-06-30"}, "degree_certificate")[0]
+    assert check.status == "failed" and "10 years" in check.explanation

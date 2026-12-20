@@ -14,6 +14,9 @@ from app.textutil import dates_in_text, normalize, parse_date
 
 RESULT_ORDER = {"verified": 0, "needs_review": 1, "rejected": 2}
 
+# failed rule checks that always lead to "rejected"
+REJECTING_RULES = {"validity", "authenticity", "plausibility"}
+
 
 def worst(*results: str) -> str:
     return max(results, key=lambda r: RESULT_ORDER[r])
@@ -85,8 +88,8 @@ def final_result(model_result: str, confidence: float, checks: list[Check], min_
     rule_failed = any(c.status == "failed" and c.origin == "rule" for c in checks)
     if rule_failed or "failed" in statuses:
         result = worst(result, "needs_review")
-    # an expired document is never accepted (see verification_guidelines.md)
-    if any(c.origin == "rule" and c.name == "validity" and c.status == "failed" for c in checks):
+    # expired documents and clear signs of manipulation are never accepted (see verification_guidelines.md)
+    if any(c.origin == "rule" and c.name in REJECTING_RULES and c.status == "failed" for c in checks):
         result = "rejected"
     if result == "verified" and ("unknown" in statuses or confidence < min_confidence):
         result = "needs_review"

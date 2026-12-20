@@ -1,6 +1,8 @@
 """Deterministic checks that do not need an LLM (dates, readability, type, cross-document consistency).
 They run for every document, whatever model is configured."""
 
+import math
+import re
 from datetime import date
 
 from app.doc_types import REQUIRED_FIELDS
@@ -126,4 +128,67 @@ def consistency(documents: list[dict], applicant_name: str) -> list[Check]:
                 origin="rule",
             )
         )
+    return checks
+
+
+def _numbers_after(label: str, text: str) -> list[float]:
+    return [float(x) for x in re.findall(rf"{label}\s*[:\-]?\s*(\d+(?:\.\d+)?)", text, re.IGNORECASE)]
+
+
+def _first_number(value) -> float | None:
+    found = re.findall(r"\d+(?:\.\d+)?", str(value or ""))
+    return float(found[0]) if found else None
+
+
+def authenticity(text: str, fields: dict, doc_type: str) -> list[Check]:
+    """Signs of manipulation that can be checked with arithmetic: totals must match their parts,
+    and a degree can not be issued to a child (see document_templates.md and verification_guidelines.md)."""
+    checks = []
+
+    def failed(explanation: str) -> Check:
+        return Check(name="authenticity", status="failed", explanation=explanation, origin="rule")
+
+    def passed(explanation: str) -> Check:
+        return Check(name="authenticity", status="passed", explanation=explanation, origin="rule")
+
+    overall = _first_number(fields.get("overall_score"))
+    test = str(fields.get("test_name") or "").upper()
+    if doc_type == "language_certificate" and overall is not None:
+        if "IELTS" in test:
+            bands = [_numbers_after(b, text) for b in ("listening", "reading", "writing", "speaking")]
+            if all(bands):
+                average = sum(b[0] for b in bands) / 4
+                expected = math.floor(average * 2 + 0.5) / 2  # IELTS rounds to the nearest half band
+                checks.append(
+                    passed(f"Overall band {overall} matches the four bands.")
+                    if expected == overall
+                    else failed(
+                        f"Overall band {overall} does not match the four bands (average {average:.2f} -> {expected})."
+                    )
+                )
+        elif "TOEFL" in test:
+            sections = [_numbers_after(s, text) for s in ("reading", "listening", "speaking", "writing")]
+            if all(sections):
+                total = sum(s[0] for s in sections)
+                checks.append(
+                    passed(f"Total score {overall:g} is the sum of the four sections.")
+                    if total == overall
+                    else failed(f"Total score {overall:g} does not match the sum of the sections ({total:g}).")
+                )
+
+    if doc_type == "transcript" and fields.get("total_ects"):
+        credits = [int(c) for c in re.findall(r"\((\d+)\s*ECTS", text)]
+        total = _first_number(fields["total_ects"])
+        if credits and total is not None:
+            checks.append(
+                passed(f"The course credits add up to {total:g} ECTS.")
+                if sum(credits) == total
+                else failed(f"The listed courses add up to {sum(credits)} ECTS, but the total says {total:g}.")
+            )
+
+    birth, issued = parse_date(fields.get("date_of_birth")), parse_date(fields.get("issue_date"))
+    if doc_type in {"degree_certificate", "transcript"} and birth and issued:
+        age = (issued - birth).days / 365.25
+        if age < 16:
+            checks.append(failed(f"Issued when the holder was {age:.0f} years old, which is not possible."))
     return checks
