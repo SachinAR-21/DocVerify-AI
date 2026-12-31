@@ -9,7 +9,7 @@ DocVerify AI is a web platform that helps organisations like universities or emp
 
 ## Video
 
-**Project video (10-15 min):** VIDEO_LINK_HERE
+**Project video (10-15 min):** https://mediadesignhochschule-my.sharepoint.com/:v:/g/personal/saravigowda_stud_mediadesign_de/IQD_ZGra4uyKTaqvqzCkVEdyAWcUIUVtf9u8xuB4r8qtNAc?e=4EGeyo
 
 ## Features
 
@@ -381,7 +381,7 @@ Phase 3 (AI integration):
 
 Phase 4 (evaluation and testing):
 - [Evaluation results](evaluation/results/summary.md)
-- [Usability test plan](docs/usability/test-plan.md)
+- [Usability test plan](docs/usability/test-plan.md) and [results](docs/usability/results.md)
 - [Sprint 4](docs/sprints/sprint-4.md)
 
 Phase 5 (final documentation):
