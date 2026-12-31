@@ -9,6 +9,23 @@ const RESULT_LABELS = {
 
 const STATUS_ICONS = { passed: '✓', failed: '✗', unknown: '?' }
 
+// Plain-language names for the checks, so reviewers without technical background understand them
+const CHECK_LABELS = {
+  readability: 'Readability',
+  completeness: 'Required information',
+  'document type': 'Document type',
+  validity: 'Validity dates',
+  plausibility: 'Plausible dates',
+  compliance: 'Admission rules',
+  authenticity: 'Values fit together',
+  'name consistency': 'Name on all documents',
+  'date of birth consistency': 'Date of birth on all documents',
+}
+
+function checkLabel(name) {
+  return CHECK_LABELS[name] || name
+}
+
 export function AIResultBadge({ result, status }) {
   if (status === 'running') return <span className="badge badge-running">AI checking...</span>
   if (status === 'error') return <span className="badge">AI error</span>
@@ -36,7 +53,7 @@ function CheckList({ checks, sources }) {
         <li key={i} className={`check check-${c.status}`}>
           <span className="check-icon">{STATUS_ICONS[c.status]}</span>
           <span>
-            <strong>{c.name}</strong>
+            <strong>{checkLabel(c.name)}</strong>
             {c.origin === 'rule' && <span className="tag">rule</span>}
             {c.explanation && <> - {c.explanation}</>}
             {c.sources?.length > 0 && (
@@ -61,6 +78,8 @@ function CheckList({ checks, sources }) {
 function DocumentResult({ doc }) {
   const [open, setOpen] = useState(doc.result !== 'verified')
   const fields = Object.entries(doc.extracted_fields || {})
+  const problems = (doc.checks || []).filter((c) => c.status !== 'passed')
+  const passed = (doc.checks || []).filter((c) => c.status === 'passed')
   return (
     <div className="ai-doc">
       <button className="ai-doc-head" onClick={() => setOpen(!open)} aria-expanded={open}>
@@ -72,7 +91,46 @@ function DocumentResult({ doc }) {
       {open && (
         <div className="ai-doc-body">
           {doc.summary && <p>{doc.summary}</p>}
-          <CheckList checks={doc.checks} sources={doc.sources} />
+          {problems.length > 0 && (
+            <div className="flag-reason">
+              <h4>Why this document was flagged</h4>
+              <ul>
+                {problems.map((c, i) => (
+                  <li key={i}>
+                    <strong>
+                      {checkLabel(c.name)} - {c.status === 'failed' ? 'problem' : 'could not be checked'}:
+                    </strong>{' '}
+                    {c.explanation}
+                    {(c.sources || []).map((id) => {
+                      const source = doc.sources?.find((s) => s.id === id)
+                      return (
+                        source && (
+                          <blockquote key={id} className="rule-quote">
+                            <span className="small">
+                              Rule from {source.source} › {source.section}:
+                            </span>
+                            <br />
+                            {source.text}
+                          </blockquote>
+                        )
+                      )
+                    })}
+                  </li>
+                ))}
+              </ul>
+              <p className="muted small">
+                Please compare this with the document before you decide.
+              </p>
+            </div>
+          )}
+          {passed.length > 0 && problems.length > 0 ? (
+            <details>
+              <summary>Passed checks ({passed.length})</summary>
+              <CheckList checks={passed} sources={doc.sources} />
+            </details>
+          ) : (
+            <CheckList checks={doc.checks} sources={doc.sources} />
+          )}
 
           {fields.length > 0 && (
             <>

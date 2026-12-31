@@ -45,6 +45,14 @@ describe('AIReport', () => {
     expect(screen.getAllByText('85% confidence').length).toBeGreaterThan(0)
   })
 
+  it('explains in plain words why a document was flagged and quotes the rule', () => {
+    render(<AIReport report={report} onRerun={() => {}} />)
+    expect(screen.getByText('Why this document was flagged')).toBeInTheDocument()
+    expect(screen.getAllByText(/Admission rules - problem/).length).toBeGreaterThan(0)
+    expect(screen.getAllByText('IELTS 6.5').length).toBeGreaterThan(1)
+    expect(screen.getByText('Passed checks (1)')).toBeInTheDocument()
+  })
+
   it('can run the check again', () => {
     const onRerun = vi.fn()
     render(<AIReport report={report} onRerun={onRerun} />)

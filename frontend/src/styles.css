@@ -543,3 +543,28 @@ pre.prompt {
 .prompt-group ul {
   margin-top: 0.2rem;
 }
+
+.flag-reason {
+  border-left: 4px solid var(--red);
+  background: #fef3f2;
+  padding: 0.5rem 0.8rem;
+  margin: 0.5rem 0;
+  border-radius: 4px;
+}
+
+.flag-reason h4 {
+  margin: 0.2rem 0 0.4rem;
+}
+
+.flag-reason ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.rule-quote {
+  margin: 0.3rem 0 0.4rem;
+  padding: 0.3rem 0.6rem;
+  border-left: 3px solid #7c3aed;
+  background: #fff;
+  font-size: 0.85rem;
+}
