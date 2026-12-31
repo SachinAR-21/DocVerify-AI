@@ -27,3 +27,39 @@ Decisions made in the planning:
 | task | README with architecture, ER and RAG diagrams, API docs, CI/CD and setup | task |
 | task | Final report | task |
 | task | Project video | task |
+| task | Usability test with 3 participants (from sprint 4) | task |
+
+## Sprint review
+
+Done:
+
+- README with system architecture, ER diagram, AI / RAG pipeline, CI/CD diagram, API overview, setup steps,
+  evaluation results and the video link. All diagrams are Mermaid and render on GitHub.
+- [API documentation](../api.md) with roles, request bodies, rules and an example.
+- Usability test with three participants ([results](../usability/results.md)): mean SUS score 75.8. The main
+  finding was that the reason for an AI flag was not clear enough.
+- Improvement from the usability test: flagged documents now start with "Why this document was flagged",
+  which lists the problems in plain words and quotes the rule directly; check names are in plain language.
+- Final report (PDF) and project video.
+
+Not finished / open:
+
+- GDPR features (consent, export, automatic deletion), email notifications and the AI chat assistant from
+  the Phase 1 backlog.
+- Evaluation with a real LLM (the script for Ollama is ready) and a held-out test set.
+- Showing the active prompt versions on the admin overview (usability finding of P3).
+
+## Sprint retrospective
+
+**What went well**
+
+- Writing the diagrams as Mermaid in the README was fast and they stay next to the code.
+- The usability test found a real problem that the automatic tests could not find: the tests checked that
+  the reason is shown, but not that people understand it.
+
+**What could be better**
+
+- The usability test came late. With more time between test and deadline I could have tested the change
+  with the participants again.
+- The evaluation with a real LLM was planned in sprint 4 but did not happen; I should have started the long
+  run earlier instead of at the end.
